@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Radar — pre-token protocols ranked by implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#board">Skip to the board</a>
+<header class="top">
+  <div class="brand"><span class="sweep" aria-hidden="true"></span>
+    <div><h1>TOKEN RADAR</h1><p class="tag">Which pre-token protocol is worth farming — and what its token would be worth</p></div>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</header>
+<nav class="tabs" id="tabs" aria-label="Views">
+  <button data-tab="board" class="on" type="button">Board</button>
+  <button data-tab="live" type="button">Live tokens</button>
+  <button data-tab="method" type="button">How the model works</button>
+</nav>
+<main id="board" tabindex="-1">
+  <section class="controls" id="controls" aria-label="Filter and sort the board">
+    <label class="search">Search <input id="q" type="search" placeholder="name or slug" autocomplete="off"></label>
+    <label>Category <select id="category"></select></label>
+    <label>Chain <select id="chain"></select></label>
+    <label class="check"><input id="watchlist" type="checkbox"> Watchlist only</label>
+    <label>Sort by <select id="sort">
+      <option value="implied">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="change">7-day change</option>
+      <option value="age">Age</option>
+      <option value="name">Name A–Z</option>
+    </select></label>
+    <span class="count" id="count"></span>
+  </section>
+  <section id="detail" class="detail" hidden></section>
+  <div class="tablewrap"><table id="table">
+    <thead><tr>
+      <th data-sort="rank">#</th><th data-sort="name">Protocol</th><th data-sort="category">Category</th>
+      <th data-sort="chains">Chains</th><th data-sort="tvl" class="num">TVL</th>
+      <th data-sort="change" class="num">7d</th><th data-sort="age" class="num">Age</th>
+      <th data-sort="implied" class="num">Implied value</th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table></div>
+  <p class="note" id="boardnote"></p>
+  <section id="liveview" class="liveview" hidden></section>
+  <section id="methodview" class="methodview" hidden></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
